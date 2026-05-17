@@ -17,26 +17,34 @@ public class LionTest {
 
     @Test
     void maleLionShouldHaveMane() throws Exception {
+        Lion lion = new Lion(predator, "Самец");
+
+        Assertions.assertTrue(lion.doesHaveMane());
+    }
+
+    @Test
+    void lionShouldReturnKittensCount() throws Exception {
         Mockito.when(predator.getKittens()).thenReturn(2);
+
+        Lion lion = new Lion(predator, "Самец");
+
+        Assertions.assertEquals(2, lion.getKittens());
+    }
+
+    @Test
+    void lionShouldReturnFood() throws Exception {
         Mockito.when(predator.eatMeat()).thenReturn(List.of("Животные", "Птицы", "Рыба"));
 
         Lion lion = new Lion(predator, "Самец");
 
-        Assertions.assertTrue(lion.doesHaveMane());
-        Assertions.assertEquals(2, lion.getKittens());
         Assertions.assertEquals(List.of("Животные", "Птицы", "Рыба"), lion.getFood());
     }
 
     @Test
     void femaleLionShouldNotHaveMane() throws Exception {
-        Mockito.when(predator.getKittens()).thenReturn(1);
-        Mockito.when(predator.eatMeat()).thenReturn(List.of("Животные", "Птицы", "Рыба"));
-
         Lion lion = new Lion(predator, "Самка");
 
         Assertions.assertFalse(lion.doesHaveMane());
-        Assertions.assertEquals(1, lion.getKittens());
-        Assertions.assertEquals(List.of("Животные", "Птицы", "Рыба"), lion.getFood());
     }
 
     @Test

@@ -5,7 +5,6 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.mockito.Mockito;
 
-import java.util.List;
 
 public class LionParameterizedTest {
 
@@ -14,10 +13,8 @@ public class LionParameterizedTest {
             "Самец,true",
             "Самка,false"
     })
-    void lionShouldHaveCorrectManeBySex(String sex, boolean expected) throws Exception {
+    void lionShouldHaveCorrectManeBySex(String sex, boolean expected) throws Exception { // Убраны стабы
         Predator predator = Mockito.mock(Predator.class);
-        Mockito.when(predator.getKittens()).thenReturn(2);
-        Mockito.when(predator.eatMeat()).thenReturn(List.of("Животные", "Птицы", "Рыба"));
 
         Lion lion = new Lion(predator, sex);
 

@@ -12,8 +12,8 @@ public class AnimalParameterizedTest {
 
     @ParameterizedTest
     @CsvSource({
-            "Травоядное, 'Трава;Различные растения'",
-            "Хищник, 'Животные;Птицы;Рыба'"
+            "Травоядное, Трава;Различные растения",
+            "Хищник, Животные;Птицы;Рыба"
     })
     void getFoodShouldReturnCorrectFood(String animalKind, String expected) throws Exception {
         List<String> result = animal.getFood(animalKind);
