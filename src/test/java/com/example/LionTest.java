@@ -33,11 +33,12 @@ public class LionTest {
 
     @Test
     void lionShouldReturnFood() throws Exception {
-        Mockito.when(predator.eatMeat()).thenReturn(List.of("Животные", "Птицы", "Рыба"));
+        List<String> expectedFood = List.of("Животные", "Птицы", "Рыба");
+        Mockito.when(predator.eatMeat()).thenReturn(expectedFood);
 
         Lion lion = new Lion(predator, "Самец");
 
-        Assertions.assertEquals(List.of("Животные", "Птицы", "Рыба"), lion.getFood());
+        Assertions.assertEquals(expectedFood, lion.getFood());
     }
 
     @Test
